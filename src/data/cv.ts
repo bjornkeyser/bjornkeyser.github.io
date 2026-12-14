@@ -14,7 +14,6 @@ export const person = {
   links: [
     { label: 'LinkedIn', url: 'https://www.linkedin.com/in/bjornkeyser/' },
     { label: 'GitHub', url: 'https://github.com/bjornkeyser' },
-    { label: 'Instagram', url: 'https://www.instagram.com/bjornze56k/' },
   ],
 };
 
