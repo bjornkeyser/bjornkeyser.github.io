@@ -12,11 +12,11 @@ interface Props {
 
 const {
   title,
-  description = 'Björn Keyser is a perception researcher working on human sensory and spatial perception, including the human magnetic sense.',
+  description = 'Björn Keyser is a researcher and maker working on human perception, in the lab and outside it: experiments on the human magnetic sense next to devices, installations and generative art.',
   image,
 } = Astro.props;
 
-const fullTitle = title ? `${title} · ${person.name}` : `${person.name} · Perception researcher`;
+const fullTitle = title ? `${title} · ${person.name}` : `${person.name} · Researcher and maker`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = image ? new URL(image, Astro.site) : undefined;
 ---

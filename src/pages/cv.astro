@@ -7,11 +7,11 @@ import Talks from '../components/Talks.astro';
 import { person, research, education, otherExperience, grants, skills } from '../data/cv';
 ---
 
-<Base title="CV" description={`Curriculum vitae of ${person.name}, ${person.tagline.toLowerCase()}.`}>
+<Base title="CV" description={`Curriculum vitae of ${person.name}, ${person.cvTagline.toLowerCase()}.`}>
   <div class="wrap">
     <header class="page-head">
       <h1 class="page-head__title">Curriculum vitae</h1>
-      <p class="page-head__lede lede">{person.tagline}</p>
+      <p class="page-head__lede lede">{person.cvTagline}</p>
       <p class="page-head__actions">
         <a href={person.cvPdf}>Download as PDF</a>
       </p>

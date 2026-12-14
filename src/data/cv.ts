@@ -7,7 +7,10 @@
 export const person = {
   name: 'Björn Keyser',
   degree: 'MSc',
-  tagline: 'Perception researcher · human sensory and spatial perception',
+  /** Home page, under the name. One line per part around the " · ". */
+  tagline: 'Researcher and maker · human perception, in the lab and outside it',
+  /** The line under the name on the CV; keep it the same as in the PDF. */
+  cvTagline: 'Cognitive neuroscience & perception · spatial and multisensory processing',
   location: 'Arnhem, the Netherlands',
   email: 'bjornkeyser@gmail.com',
   cvPdf: '/cv-bjorn-keyser.pdf',
@@ -23,7 +26,7 @@ export const researchHighlights = [
     title: 'A covert magnetic field deflects imagined heading',
     when: '2025–26',
     where: 'Shimojo Lab, Caltech · Fulbright',
-    text: 'A new paradigm probing egocentric spatial orientation under geomagnetic manipulations (n = 47). A covert change in the surrounding magnetic field deflects imagined heading, the internally represented orientation of the body in space. First behavioural evidence of its kind.',
+    text: 'A new paradigm probing egocentric spatial orientation under geomagnetic manipulations (n = 46). A covert change in the surrounding magnetic field deflects imagined heading, the internally represented orientation of the body in space. First behavioural evidence of its kind.',
     href: '/work/magnetoreception/',
   },
   {
@@ -62,7 +65,7 @@ export const research: Position[] = [
     org: 'California Institute of Technology · Cognitive & Perceptual Neuroscience Laboratory (Shimojo Lab), Pasadena, USA',
     when: 'Sept 2025 – Aug 2026',
     points: [
-      'Designed, implemented, and ran a new paradigm probing egocentric spatial orientation under geomagnetic manipulations (n = 47), finding that a covert change in the surrounding magnetic field deflects imagined heading, i.e. the internally represented orientation of the body in space. First behavioural evidence of its kind; first-author manuscript in preparation.',
+      'Designed, implemented, and ran a new paradigm probing egocentric spatial orientation under geomagnetic manipulations (n = 46), finding that a covert change in the surrounding magnetic field deflects imagined heading, i.e. the internally represented orientation of the body in space. First behavioural evidence of its kind; first-author manuscript in preparation.',
       "Discovered a novel visual illusion, the Portal Illusion, within the lab's work on interactivity-induced illusions; presented at the VSS Demo Night, May 2026.",
     ],
   },

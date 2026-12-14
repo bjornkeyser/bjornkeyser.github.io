@@ -26,7 +26,7 @@ embeds:
 
 ## Imagined heading, 2025–26
 
-As a Fulbright visiting researcher at the Shimojo Lab I designed, implemented, and ran a new paradigm probing egocentric spatial orientation under geomagnetic manipulations (n = 47). A covert change in the surrounding magnetic field deflects imagined heading, i.e. the internally represented orientation of the body in space. It is the first behavioural evidence of its kind. A first-author manuscript is in preparation.
+As a Fulbright visiting researcher at the Shimojo Lab I designed, implemented, and ran a new paradigm probing egocentric spatial orientation under geomagnetic manipulations (n = 46). A covert change in the surrounding magnetic field deflects imagined heading, i.e. the internally represented orientation of the body in space. It is the first behavioural evidence of its kind. A first-author manuscript is in preparation.
 
 ## Sensory substitution, 2023–24
 
