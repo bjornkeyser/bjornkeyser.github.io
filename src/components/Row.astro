@@ -1,0 +1,16 @@
+---
+/** A labelled section: label on the left, content on the right (like the CV). */
+interface Props {
+  label: string;
+  id?: string;
+  wide?: boolean;
+}
+const { label, id, wide = false } = Astro.props;
+---
+
+<section class="row" id={id}>
+  <h2 class="row__label label">{label}</h2>
+  <div class:list={['row__body', { 'row__body--wide': wide }]}>
+    <slot />
+  </div>
+</section>

@@ -1,0 +1,82 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Row from '../components/Row.astro';
+import Publications from '../components/Publications.astro';
+import Talks from '../components/Talks.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { person, researchHighlights } from '../data/cv';
+import { getProjects } from '../lib/projects';
+
+const projects = await getProjects();
+const selected = projects.filter((p) => p.data.featured && p.data.kind === 'creative').slice(0, 6);
+---
+
+<Base>
+  <Hero />
+
+  <div class="wrap rows">
+    <Row label="About">
+      <p class="lede">
+        I study how people sense where they are and which way they are facing, and whether the Earth’s magnetic field
+        plays a part in it.
+      </p>
+      <p>
+        As a Fulbright visiting researcher in the Shimojo Lab at Caltech I found that a covert change in the
+        surrounding magnetic field deflects imagined heading: the direction people feel their body is pointing. Before
+        that I built wearable devices to test whether such a nonconscious signal can be made felt. I trained in
+        computer science and in creative technology, so this site holds experiments and papers next to generative art
+        and installations.
+      </p>
+      <p class="more"><a href="/cv/">Full CV</a></p>
+    </Row>
+
+    <Row label="Research" id="research">
+      <ul class="entries entries--ruled">
+        {
+          researchHighlights.map((item) => (
+            <li>
+              <div class="entry__head">
+                <h3 class="entry__title">{item.href ? <a href={item.href}>{item.title}</a> : item.title}</h3>
+                <span class="entry__when">{item.when}</span>
+              </div>
+              <p class="entry__sub">{item.where}</p>
+              <p class="entry__text">{item.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </Row>
+
+    <Row label="Publications" id="publications">
+      <Publications />
+    </Row>
+
+    <Row label="Talks & presentations" id="talks">
+      <Talks />
+    </Row>
+
+    <Row label="Selected work" id="work" wide>
+      <div class="grid">
+        {selected.map((project) => <ProjectCard project={project} />)}
+      </div>
+      <p class="more"><a href="/work/">All {projects.length} projects</a></p>
+    </Row>
+
+    <Row label="Contact" id="contact">
+      <p class="contact"><a href={`mailto:${person.email}`}>{person.email}</a></p>
+      <ul class="inline-list">
+        {
+          person.links.map((link) => (
+            <li>
+              <a href={link.url} rel="me noopener">
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+        <li class="muted">{person.location}</li>
+      </ul>
+    </Row>
+  </div>
+</Base>

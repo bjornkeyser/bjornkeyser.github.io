@@ -1,0 +1,26 @@
+---
+import { person } from '../data/cv';
+
+const path = Astro.url.pathname;
+const nav = [
+  { href: '/#research', label: 'Research', current: false },
+  { href: '/work/', label: 'Work', current: path.startsWith('/work') },
+  { href: '/cv/', label: 'CV', current: path.startsWith('/cv') },
+  { href: '/#contact', label: 'Contact', current: false },
+];
+---
+
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="/">{person.name}</a>
+    <nav class="nav" aria-label="Main">
+      {
+        nav.map((item) => (
+          <a href={item.href} aria-current={item.current ? 'page' : undefined}>
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+  </div>
+</header>

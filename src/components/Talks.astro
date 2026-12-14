@@ -1,0 +1,17 @@
+---
+import { talks } from '../data/cv';
+---
+
+<ul class="entries">
+  {
+    talks.map((talk) => (
+      <li>
+        <div class="entry__head">
+          <h3 class="entry__title">{talk.title}</h3>
+          <span class="entry__when">{talk.when}</span>
+        </div>
+        <p class="entry__sub">{talk.where}</p>
+      </li>
+    ))
+  }
+</ul>

@@ -1,0 +1,64 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { getProjects } from '../../lib/projects';
+
+const projects = await getProjects();
+const count = (kind: string) => projects.filter((p) => p.data.kind === kind).length;
+const filters = [
+  { id: 'all', label: 'All', n: projects.length },
+  { id: 'research', label: 'Research', n: count('research') },
+  { id: 'creative', label: 'Creative', n: count('creative') },
+];
+---
+
+<Base
+  title="Work"
+  description="Experiments, papers, generative art and installations by Björn Keyser, 2021 to now."
+>
+  <div class="wrap">
+    <header class="page-head">
+      <h1 class="page-head__title">Work</h1>
+      <p class="page-head__lede lede">
+        Experiments and papers next to generative art, books made with algorithms, and installations.
+      </p>
+    </header>
+
+    <div class="filters" role="group" aria-label="Filter projects">
+      {
+        filters.map((f) => (
+          <button type="button" data-filter={f.id} aria-pressed={f.id === 'all' ? 'true' : 'false'}>
+            {f.label}
+            <sup>{f.n}</sup>
+          </button>
+        ))
+      }
+    </div>
+
+    <div class="grid">
+      {projects.map((project, i) => <ProjectCard project={project} eager={i < 6} />)}
+    </div>
+  </div>
+</Base>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+  const cards = document.querySelectorAll<HTMLElement>('.card[data-kind]');
+
+  function apply(filter: string) {
+    for (const b of buttons) b.setAttribute('aria-pressed', String(b.dataset.filter === filter));
+    for (const c of cards) c.hidden = filter !== 'all' && c.dataset.kind !== filter;
+  }
+
+  for (const b of buttons) {
+    b.addEventListener('click', () => {
+      const filter = b.dataset.filter!;
+      apply(filter);
+      history.replaceState(null, '', filter === 'all' ? location.pathname : `#${filter}`);
+    });
+  }
+
+  // /work/#research links straight to a filtered view.
+  const initial = location.hash.slice(1);
+  if (initial === 'research' || initial === 'creative') apply(initial);
+</script>

@@ -1,0 +1,21 @@
+---
+import { person } from '../data/cv';
+---
+
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <p>© {new Date().getFullYear()} {person.name} · {person.location}</p>
+    <ul>
+      <li><a href={`mailto:${person.email}`}>Email</a></li>
+      {
+        person.links.map((link) => (
+          <li>
+            <a href={link.url} rel="me noopener">
+              {link.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</footer>
