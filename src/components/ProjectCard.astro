@@ -1,0 +1,30 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import { projectYear } from '../lib/projects';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+  /** Load eagerly for cards that are visible without scrolling. */
+  eager?: boolean;
+}
+const { project, eager = false } = Astro.props;
+const { data } = project;
+---
+
+<a class="card" href={`/work/${project.id}/`} data-kind={data.kind}>
+  <div class="card__img">
+    <Image
+      src={data.cover}
+      alt=""
+      width={640}
+      sizes="(min-width: 60rem) 22rem, (min-width: 36rem) 50vw, 100vw"
+      loading={eager ? 'eager' : 'lazy'}
+    />
+  </div>
+  <div class="card__meta">
+    <h3 class="card__title">{data.title}</h3>
+    <span class="card__year">{projectYear(project)}</span>
+  </div>
+  <p class="card__summary">{data.summary}</p>
+</a>

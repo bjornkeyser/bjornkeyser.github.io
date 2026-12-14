@@ -1,0 +1,196 @@
+---
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Row from '../../components/Row.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { getProjects, projectYear, relatedProjects, type Project } from '../../lib/projects';
+
+export async function getStaticPaths() {
+  const projects = await getProjects();
+  return projects.map((project, i) => ({
+    params: { slug: project.id },
+    props: {
+      project,
+      // The list is newest first, so "next" walks back in time.
+      newer: projects[i - 1],
+      older: projects[i + 1],
+      related: relatedProjects(project, projects),
+    },
+  }));
+}
+
+interface Props {
+  project: Project;
+  newer?: Project;
+  older?: Project;
+  related: Project[];
+}
+
+const { project, newer, older, related } = Astro.props;
+const { data } = project;
+const { Content } = await render(project);
+
+const hasMedia = data.embeds.length > 0 || data.images.length > 0 || data.gifs.length > 0;
+const sizes = '(min-width: 80rem) 74rem, 100vw';
+---
+
+<Base title={data.title} description={data.summary} image={data.cover.src}>
+  <article class="wrap">
+    <header class="page-head">
+      <p class="page-head__kicker label">
+        <a href={`/work/#${data.kind}`}>{data.kind === 'research' ? 'Research' : 'Creative work'}</a> · {
+          projectYear(project)
+        }
+      </p>
+      <h1 class="page-head__title">{data.title}</h1>
+      <p class="page-head__lede lede">{data.summary}</p>
+    </header>
+
+    <div class="media">
+      {
+        data.video ? (
+          <video src={data.video} poster={data.cover.src} controls loop playsinline preload="none" />
+        ) : (
+          <Image src={data.cover} alt="" width={1480} sizes={sizes} loading="eager" />
+        )
+      }
+    </div>
+
+    <div class="rows">
+      <Row label="About">
+        <div class="prose">
+          <Content />
+        </div>
+      </Row>
+
+      <Row label="Details">
+        <dl class="facts">
+          <dt class="label">Year</dt>
+          <dd>{projectYear(project)}</dd>
+          {
+            data.with.length > 0 && (
+              <>
+                <dt class="label">With</dt>
+                <dd>{data.with.join(', ')}</dd>
+              </>
+            )
+          }
+          {
+            data.tech.length > 0 && (
+              <>
+                <dt class="label">Made with</dt>
+                <dd>{data.tech.join(', ')}</dd>
+              </>
+            )
+          }
+          {
+            data.shownAt && (
+              <>
+                <dt class="label">Shown at</dt>
+                <dd>{data.shownAt}</dd>
+              </>
+            )
+          }
+          {
+            data.links.length > 0 && (
+              <>
+                <dt class="label">Links</dt>
+                <dd>
+                  <ul class="inline-list">
+                    {data.links.map((link) => (
+                      <li>
+                        <a href={link.url} rel="noopener">
+                          {link.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </dd>
+              </>
+            )
+          }
+        </dl>
+      </Row>
+
+      {
+        data.book.length > 0 && (
+          <Row label="The book" wide>
+            <div class="book" tabindex="0" role="group" aria-label={`Pages of ${data.title}`}>
+              {data.book.map((page, i) => (
+                <Image src={page} alt={`Page ${i + 1}`} height={1088} layout="none" loading="lazy" />
+              ))}
+            </div>
+            <p class="book-hint">{data.book.length} pages. Scroll sideways.</p>
+          </Row>
+        )
+      }
+
+      {
+        hasMedia && (
+          <Row label={data.embeds.length > 0 && data.images.length === 0 ? 'Video' : 'Images'} wide>
+            <div class="media">
+              {data.embeds.map((embed) => (
+                <figure>
+                  <div class="embed">
+                    <iframe
+                      src={embed.url}
+                      title={embed.title}
+                      loading="lazy"
+                      allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+                      allowfullscreen
+                    />
+                  </div>
+                  <figcaption class="embed-caption">{embed.title}</figcaption>
+                </figure>
+              ))}
+              {/* The cover opens the page unless a video took its place. */}
+              {data.video && <Image src={data.cover} alt="" width={1480} sizes={sizes} />}
+              {data.images.map((image) => (
+                <Image src={image} alt="" width={1480} sizes={sizes} />
+              ))}
+              {data.gifs.map((gif) => (
+                <img src={gif} alt="" loading="lazy" />
+              ))}
+            </div>
+          </Row>
+        )
+      }
+
+      {
+        related.length > 0 && (
+          <Row label="Related" wide>
+            <div class="grid">
+              {related.map((other) => (
+                <ProjectCard project={other} />
+              ))}
+            </div>
+          </Row>
+        )
+      }
+    </div>
+
+    <nav class="pager" aria-label="More work">
+      <div>
+        {
+          newer && (
+            <a href={`/work/${newer.id}/`}>
+              <span class="label muted">← Newer</span>
+              <span class="pager__title">{newer.data.title}</span>
+            </a>
+          )
+        }
+      </div>
+      <div class="pager__next">
+        {
+          older && (
+            <a href={`/work/${older.id}/`}>
+              <span class="label muted">Older →</span>
+              <span class="pager__title">{older.data.title}</span>
+            </a>
+          )
+        }
+      </div>
+    </nav>
+  </article>
+</Base>

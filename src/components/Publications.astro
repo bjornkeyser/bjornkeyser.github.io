@@ -1,0 +1,28 @@
+---
+import { publications } from '../data/cv';
+---
+
+<ol class="pubs">
+  {
+    publications.map((pub) => (
+      <li>
+        {pub.authors.map((author, i) => (
+          <>
+            {author === 'B. Keyser' ? <strong>{author}</strong> : author}
+            {i < pub.authors.length - 2 ? ', ' : i === pub.authors.length - 2 ? ', and ' : '. '}
+          </>
+        ))}
+        {pub.href ? <a href={pub.href}>“{pub.title}.”</a> : <em>“{pub.title}.”</em>}{' '}
+        <span class="muted">{pub.venue}</span>
+        {pub.doi && (
+          <>
+            {' '}
+            <a class="doi" href={`https://doi.org/${pub.doi}`} rel="noopener">
+              doi:{pub.doi}
+            </a>
+          </>
+        )}
+      </li>
+    ))
+  }
+</ol>

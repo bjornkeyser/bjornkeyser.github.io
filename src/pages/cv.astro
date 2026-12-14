@@ -1,0 +1,61 @@
+---
+import Base from '../layouts/Base.astro';
+import Row from '../components/Row.astro';
+import Positions from '../components/Positions.astro';
+import Publications from '../components/Publications.astro';
+import Talks from '../components/Talks.astro';
+import { person, research, education, otherExperience, grants, skills } from '../data/cv';
+---
+
+<Base title="CV" description={`Curriculum vitae of ${person.name}, ${person.tagline.toLowerCase()}.`}>
+  <div class="wrap">
+    <header class="page-head">
+      <h1 class="page-head__title">Curriculum vitae</h1>
+      <p class="page-head__lede lede">{person.tagline}</p>
+      <p class="page-head__actions">
+        <a href={person.cvPdf}>Download as PDF</a>
+      </p>
+    </header>
+
+    <div class="rows">
+      <Row label="Research experience">
+        <Positions items={research} />
+      </Row>
+      <Row label="Education">
+        <Positions items={education} />
+      </Row>
+      <Row label="Publications">
+        <Publications />
+      </Row>
+      <Row label="Talks & presentations">
+        <Talks />
+      </Row>
+      <Row label="Other experience">
+        <Positions items={otherExperience} />
+      </Row>
+      <Row label="Grants & scholarships">
+        <ul class="inline-list">
+          {
+            grants.map((grant) => (
+              <li>
+                {grant.name} <span class="muted">{grant.year}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </Row>
+      <Row label="Technical skills">
+        <ul class="entries">
+          {
+            skills.map((skill) => (
+              <li>
+                <h3 class="entry__title">{skill.label}</h3>
+                <p class="entry__text">{skill.text}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </Row>
+    </div>
+  </div>
+</Base>

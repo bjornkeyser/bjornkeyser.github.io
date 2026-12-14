@@ -1,0 +1,30 @@
+---
+import type { Position } from '../data/cv';
+
+interface Props {
+  items: Position[];
+}
+const { items } = Astro.props;
+---
+
+<ul class="entries">
+  {
+    items.map((item) => (
+      <li>
+        <div class="entry__head">
+          <h3 class="entry__title">{item.role}</h3>
+          <span class="entry__when">{item.when}</span>
+        </div>
+        <p class="entry__sub">{item.org}</p>
+        {item.points && (
+          <ul class="entry__points">
+            {item.points.map((point) => (
+              <li>{point}</li>
+            ))}
+          </ul>
+        )}
+        {item.note && <p class="entry__note">{item.note}</p>}
+      </li>
+    ))
+  }
+</ul>
